@@ -1,20 +1,74 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-    <meta charset="utf-8" />
-    <title>Anh Hùng Javascript</title>
-<script type="text/javascript">
-    // Gõ code ở đây
-    </script>
-    <script type="text/javascript" src="anhhung.js"></script>
+    <title>Tạo responsive</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,
+
+initial-scale=1.0">
     <style>
-    body {
-        background: #ffffff url(https://genk.mediacdn.vn/thumb_w/660/2018/5/25/photo-1-15272299605531756414545.jpg) center center/cover repeat;
-        color : #white; 
-    }
+        .left,
+        .right {
+            height: 400px;
+        }
+
+        .left {
+            background: blue;
+            float: left;
+            width: 70%;
+        }
+
+        .right {
+            background: red;
+            float: right;
+            width: 30%;
+        }
+
+        @media only screen and (max-width: 768px) {
+
+            .left,
+            .right {
+                width: 100%
+            }
+        }
+
+        /* Nếu chiều rộng của trình duyệt từ 320px đến 480px thì ẩn class Right */
+        @media only screen and (max-width: 480px) and (min-width: 320px) {
+            .right {
+                display: none;
+            }
+        }
+
+        /* Nếu ở chế độ máy in thì ẩn class Left */
+        @media only print {
+            .left {
+                display: none;
+            }
+
+            .right {
+                width: 100%;
+            }
+        }body{
+            background-color: gray;
+        }
     </style>
 </head>
-<body>
 
+<body>
+    <div class="container">
+        <div class="left">
+            LEFT
+        </div>
+        <div class="right">
+            RIGHT
+        </div>
+    </div>
+    <picture>
+        <source width="300px" media="(min-width:960px)" srcset="https://ueh.edu.vn/images/logo-header.png">
+        <source width="300px" media="(min-width:480px)" srcset="https://ctd.ueh.edu.vn/wp-content/uploads/2023/07/cropped-TV_trang_CTD.png">
+        <img width="300px" alt="..." src="https://www.ueh.edu.vn/schools/college/images/logo/bit-header-logo.png">
+    </picture>
 </body>
+
 </html>
